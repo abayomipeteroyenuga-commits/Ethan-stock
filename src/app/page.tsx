@@ -77,7 +77,7 @@ export default function HomePage() {
             <a href="#contact" className="transition hover:text-blue-700">Contact</a>
           </nav>
           <a
-            href="mailto:ethandigitalacademy@gmail.com?subject=ETHAN%20STOCK%20Enquiry"
+            href="/auth/sign-up"
             className="rounded-xl bg-[#2455d6] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-blue-800"
           >
             Get started
@@ -102,7 +102,7 @@ export default function HomePage() {
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
-                href="mailto:ethandigitalacademy@gmail.com?subject=ETHAN%20STOCK%20Early%20Access"
+                href="/auth/sign-up"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2455d6] px-6 py-4 font-bold text-white shadow-lg shadow-blue-900/15 transition hover:-translate-y-0.5 hover:bg-blue-800"
               >
                 Request early access <ArrowRight size={18} />
@@ -229,7 +229,7 @@ export default function HomePage() {
             <h2 className="text-2xl font-black text-[#101d3a]">Ready to bring your business into better control?</h2>
             <p className="mt-2 text-sm text-slate-500">Contact ETHAN DIGITALS about ETHAN STOCK early access.</p>
           </div>
-          <a href="mailto:ethandigitalacademy@gmail.com?subject=ETHAN%20STOCK%20Enquiry" className="rounded-xl bg-[#2455d6] px-6 py-4 text-sm font-bold text-white transition hover:bg-blue-800">
+          <a href="/auth/sign-up" className="rounded-xl bg-[#2455d6] px-6 py-4 text-sm font-bold text-white transition hover:bg-blue-800">
             Contact the team
           </a>
         </div>
