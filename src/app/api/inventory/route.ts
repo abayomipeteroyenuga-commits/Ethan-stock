@@ -119,23 +119,19 @@ export async function POST(request: Request) {
           [tenantId, warehouseId, item.productId],
         );
         const current = balance.rows[0];
-        const delta = Number(item.quantity);
-        const onHand = Number(current.quantity_on_hand);
-        const reserved = Number(current.quantity_reserved);
-        if (onHand + delta < reserved) throw new Error("INSUFFICIENT_STOCK");
-        const oldCost = Number(current.average_unit_cost);
-        const incomingCost = Number(item.unitCost);
-        const nextCost = delta > 0 && onHand + delta > 0
-          ? ((onHand * oldCost) + (delta * incomingCost)) / (onHand + delta)
-          : oldCost;
+        const valuation = await client.query(
+          "SELECT (quantity_on_hand + $4::numeric < quantity_reserved) AS insufficient, CASE WHEN $4::numeric > 0 AND quantity_on_hand + $4::numeric > 0 THEN ((quantity_on_hand * average_unit_cost) + ($4::numeric * $5::numeric)) / (quantity_on_hand + $4::numeric) ELSE average_unit_cost END::numeric(18,4)::text AS next_cost FROM inventory_balances WHERE tenant_id=$1 AND warehouse_id=$2 AND product_id=$3",
+          [tenantId, warehouseId, item.productId, item.quantity, item.unitCost],
+        );
+        if (valuation.rows[0].insufficient) throw new Error("INSUFFICIENT_STOCK");
 
         await client.query(
           "INSERT INTO stock_adjustment_items (tenant_id, adjustment_id, product_id, quantity_delta, unit_cost) VALUES ($1,$2,$3,$4,$5)",
           [tenantId, adjustmentId, item.productId, item.quantity, item.unitCost],
         );
         await client.query(
-          "UPDATE inventory_balances SET quantity_on_hand=quantity_on_hand+$4, average_unit_cost=$5, updated_at=now() WHERE tenant_id=$1 AND warehouse_id=$2 AND product_id=$3",
-          [tenantId, warehouseId, item.productId, item.quantity, nextCost.toFixed(4)],
+          "UPDATE inventory_balances SET quantity_on_hand=quantity_on_hand+$4, average_unit_cost=$5::numeric, updated_at=now() WHERE tenant_id=$1 AND warehouse_id=$2 AND product_id=$3",
+          [tenantId, warehouseId, item.productId, item.quantity, valuation.rows[0].next_cost],
         );
         await client.query(
           "INSERT INTO stock_movements (tenant_id, branch_id, warehouse_id, product_id, movement_type, quantity_delta, unit_cost, reference_type, reference_id, idempotency_key, notes, created_by) VALUES ($1,$2,$3,$4,$5,$6,$7,'stock_adjustment',$8,$9,$10,$11)",
