@@ -74,7 +74,7 @@ export async function POST(request: Request) {
   if (!UUID.test(tenantId) || !UUID.test(warehouseId) || !UUID.test(requestId)) return error("A valid business, warehouse and request reference are required.");
   if (!reason || items.length === 0) return error("Add a reason and at least one product.");
 
-  const normalized = [];
+  const normalized: Array<{ productId: string; quantity: string; unitCost: string }> = [];
   const seen = new Set<string>();
   for (const item of items) {
     const productId = clean(item.productId, 64);
@@ -119,6 +119,7 @@ export async function POST(request: Request) {
           [tenantId, warehouseId, item.productId],
         );
         const current = balance.rows[0];
+        const delta = Number(item.quantity);
         const valuation = await client.query(
           "SELECT (quantity_on_hand + $4::numeric < quantity_reserved) AS insufficient, CASE WHEN $4::numeric > 0 AND quantity_on_hand + $4::numeric > 0 THEN ((quantity_on_hand * average_unit_cost) + ($4::numeric * $5::numeric)) / (quantity_on_hand + $4::numeric) ELSE average_unit_cost END::numeric(18,4)::text AS next_cost FROM inventory_balances WHERE tenant_id=$1 AND warehouse_id=$2 AND product_id=$3",
           [tenantId, warehouseId, item.productId, item.quantity, item.unitCost],
