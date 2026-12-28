@@ -151,7 +151,8 @@ export default function DashboardPage() {
                 <p className="mt-1 text-sm text-slate-500">{business.base_currency} · {business.timezone}</p>
                 <p className="mt-4 text-sm text-slate-600">{business.branch_count} active branch{business.branch_count===1?"":"es"}</p>
                 <Link href={"/business/" + business.id + "/products"} className="mt-6 flex w-full items-center justify-between rounded-xl bg-[#2455d6] px-4 py-3 text-sm font-bold text-white hover:bg-blue-800">Manage products <ChevronRight size={17}/></Link>
-                <p className="mt-3 text-center text-xs text-slate-400">Product catalogue and categories</p>
+                <Link href={"/business/" + business.id + "/inventory"} className="mt-2 flex w-full items-center justify-between rounded-xl border border-slate-200 px-4 py-3 text-sm font-bold text-slate-700 hover:border-blue-300 hover:text-blue-700">Manage inventory <ChevronRight size={17}/></Link>
+                <p className="mt-3 text-center text-xs text-slate-400">Catalogue, stock balances and movement history</p>
               </article>
             ))}
           </div>
