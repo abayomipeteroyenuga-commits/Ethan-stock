@@ -150,8 +150,8 @@ export default function DashboardPage() {
                 <h2 className="mt-5 text-xl font-extrabold text-[#101d3a]">{business.name}</h2>
                 <p className="mt-1 text-sm text-slate-500">{business.base_currency} · {business.timezone}</p>
                 <p className="mt-4 text-sm text-slate-600">{business.branch_count} active branch{business.branch_count===1?"":"es"}</p>
-                <button disabled className="mt-6 flex w-full items-center justify-between rounded-xl bg-slate-100 px-4 py-3 text-sm font-bold text-slate-500">Open business <ChevronRight size={17}/></button>
-                <p className="mt-3 text-center text-xs text-slate-400">Inventory and sales modules are the next build stage.</p>
+                <Link href={"/business/" + business.id + "/products"} className="mt-6 flex w-full items-center justify-between rounded-xl bg-[#2455d6] px-4 py-3 text-sm font-bold text-white hover:bg-blue-800">Manage products <ChevronRight size={17}/></Link>
+                <p className="mt-3 text-center text-xs text-slate-400">Product catalogue and categories</p>
               </article>
             ))}
           </div>
