@@ -150,8 +150,31 @@ export default function DashboardPage() {
                 <h2 className="mt-5 text-xl font-extrabold text-[#101d3a]">{business.name}</h2>
                 <p className="mt-1 text-sm text-slate-500">{business.base_currency} · {business.timezone}</p>
                 <p className="mt-4 text-sm text-slate-600">{business.branch_count} active branch{business.branch_count===1?"":"es"}</p>
-                <Link href={"/business/" + business.id + "/products"} className="mt-6 flex w-full items-center justify-between rounded-xl bg-[#2455d6] px-4 py-3 text-sm font-bold text-white hover:bg-blue-800">Manage products <ChevronRight size={17}/></Link>
-                <p className="mt-3 text-center text-xs text-slate-400">Product catalogue and categories</p>
+                <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                  <Link href={"/business/" + business.id + "/products"} className="rounded-xl border border-blue-100 bg-blue-50/70 p-4 transition hover:border-blue-300 hover:bg-blue-50">
+                    <Boxes size={20} className="text-blue-700"/>
+                    <p className="mt-3 text-sm font-extrabold text-[#101d3a]">Products & categories</p>
+                    <p className="mt-1 text-xs text-slate-500">Catalogue, SKUs, barcodes and pricing</p>
+                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-blue-700">Open module <ChevronRight size={14}/></span>
+                  </Link>
+                  <Link href={"/business/" + business.id + "/inventory"} className="rounded-xl border border-blue-100 bg-blue-50/70 p-4 transition hover:border-blue-300 hover:bg-blue-50">
+                    <PackageCheck size={20} className="text-blue-700"/>
+                    <p className="mt-3 text-sm font-extrabold text-[#101d3a]">Inventory management</p>
+                    <p className="mt-1 text-xs text-slate-500">Stock balances, adjustments and ledger</p>
+                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-blue-700">Open module <ChevronRight size={14}/></span>
+                  </Link>
+                </div>
+                <div className="mt-5 border-t border-slate-100 pt-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-400">More business modules</p>
+                  <div className="mt-3 grid grid-cols-2 gap-2 text-xs sm:grid-cols-3">
+                    {["Point of sale","Purchasing & suppliers","Customers & loyalty","Branches & warehouses","Reports & analytics","Staff & permissions"].map((module) => (
+                      <div key={module} className="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-3 py-3 text-slate-500">
+                        <span className="block font-semibold text-slate-600">{module}</span>
+                        <span className="mt-1 block text-[10px] font-bold uppercase tracking-wide text-amber-700">Coming soon</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </article>
             ))}
           </div>

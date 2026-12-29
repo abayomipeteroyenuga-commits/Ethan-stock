@@ -76,12 +76,17 @@ export default function HomePage() {
             <a href="#businesses" className="transition hover:text-blue-700">Who it serves</a>
             <a href="#contact" className="transition hover:text-blue-700">Contact</a>
           </nav>
-          <a
-            href="/auth/sign-up"
-            className="rounded-xl bg-[#2455d6] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-blue-800"
-          >
-            Get started
-          </a>
+          <div className="flex items-center gap-3">
+            <a href="/auth/sign-in" className="rounded-xl px-4 py-3 text-sm font-bold text-[#101d3a] transition hover:bg-slate-100">
+              Sign in
+            </a>
+            <a
+              href="/auth/sign-up"
+              className="rounded-xl bg-[#2455d6] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-blue-800"
+            >
+              Create account
+            </a>
+          </div>
         </div>
       </header>
 
@@ -105,13 +110,13 @@ export default function HomePage() {
                 href="/auth/sign-up"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2455d6] px-6 py-4 font-bold text-white shadow-lg shadow-blue-900/15 transition hover:-translate-y-0.5 hover:bg-blue-800"
               >
-                Request early access <ArrowRight size={18} />
+                Create your account <ArrowRight size={18} />
               </a>
               <a
-                href="#features"
+                href="/auth/sign-in"
                 className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-6 py-4 font-bold text-[#101d3a] transition hover:border-blue-300 hover:bg-blue-50"
               >
-                Explore features
+                Sign in to your workspace
               </a>
             </div>
             <p className="mt-5 text-xs font-medium text-slate-400">
