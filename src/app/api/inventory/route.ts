@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-const DECIMAL = /^\d{1,12}(?:\.\d{1,4})?$/;
+const DECIMAL = /^-?\d{1,12}(?:\.\d{1,4})?$/;
 
 async function userSession() {
   const { data } = await auth.getSession();
@@ -118,7 +118,6 @@ export async function POST(request: Request) {
           "SELECT quantity_on_hand, quantity_reserved, average_unit_cost FROM inventory_balances WHERE tenant_id=$1 AND warehouse_id=$2 AND product_id=$3 FOR UPDATE",
           [tenantId, warehouseId, item.productId],
         );
-        const current = balance.rows[0];
         const delta = Number(item.quantity);
         const valuation = await client.query(
           "SELECT (quantity_on_hand + $4::numeric < quantity_reserved) AS insufficient, CASE WHEN $4::numeric > 0 AND quantity_on_hand + $4::numeric > 0 THEN ((quantity_on_hand * average_unit_cost) + ($4::numeric * $5::numeric)) / (quantity_on_hand + $4::numeric) ELSE average_unit_cost END::numeric(18,4)::text AS next_cost FROM inventory_balances WHERE tenant_id=$1 AND warehouse_id=$2 AND product_id=$3",
