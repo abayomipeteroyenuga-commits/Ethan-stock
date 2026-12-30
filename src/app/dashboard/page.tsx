@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useState } from "react";
-import { Boxes, Building2, CheckCircle2, ChevronRight, CirclePlus, LoaderCircle, LogOut, Store } from "lucide-react";
+import { Boxes, Building2, CheckCircle2, ChevronRight, CirclePlus, LoaderCircle, LogOut, PackageCheck, Store } from "lucide-react";
 import { authClient } from "@/lib/auth/client";
 
 type Business = {
